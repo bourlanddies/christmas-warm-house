@@ -78,8 +78,8 @@ function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight
 resize();addEventListener('resize',resize);
 // tree particles: spiral layers
 const pts=[];
-for(let i=0;i<900;i++){const t=Math.pow(Math.random(),0.82),a=Math.random()*Math.PI*2;
- const r=(0.06+0.94*t)*(treeW/2)*(0.72+0.28*Math.random());
+for(let i=0;i<2600;i++){const t=Math.pow(Math.random(),0.82),a=Math.random()*Math.PI*2;
+ const r=(0.04+0.96*t)*(treeW/2)*Math.sqrt(Math.random());
  pts.push({t,a,r,s:0.7+Math.random()*1.9,ph:Math.random()*6.28,
   c:Math.random()<0.16?'#ffd76a':(Math.random()<0.5?'#3fae6a':'#2b8a52')})}
 const balls=[];
@@ -105,7 +105,7 @@ function draw(now){
  ctx.fillText('🎁',cx-treeW*0.34,topY+treeH+30);ctx.fillText('🧦',cx+treeW*0.34,topY+treeH+30);
  // particles back-to-front
  const all=pts.map(p=>{const a=p.a+rot,z=Math.sin(a);
-   return{x:cx+Math.cos(a)*p.r*(0.32+0.68*p.t+0.3),y:topY+p.t*treeH,z,p}}).sort((m,n)=>m.z-n.z);
+   return{x:cx+Math.cos(a)*p.r,y:topY+p.t*treeH+Math.sin(p.t*22)*3,z,p}}).sort((m,n)=>m.z-n.z);
  for(const o of all){const tw=0.55+0.45*Math.sin(now/420+o.p.ph);
   ctx.globalAlpha=lit*(0.25+0.75*((o.z+1)/2))*tw;ctx.fillStyle=o.p.c;
   ctx.beginPath();ctx.arc(o.x,o.y,o.p.s*(0.7+0.5*o.p.t),0,6.29);ctx.fill()}

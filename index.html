@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>圣诞快乐 · 金色圣诞夜</title>
+<title>平安夜祝福 · 金色平安夜</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;color:#fff8ea;
@@ -53,14 +53,14 @@ button:active{transform:scale(.95)}
 <body>
 <canvas id="scene"></canvas>
 <div class="vignette"></div><div class="frame"></div>
-<div class="head"><div class="en">MERRY CHRISTMAS</div><h1>圣诞快乐</h1><div class="line"></div></div>
+<div class="head"><div class="en">CHRISTMAS EVE</div><h1>平安夜快乐</h1><div class="line"></div></div>
 <div class="foot">
   <p id="msg">轻点屏幕放烟花，点一点树上的金球，收一句今晚的祝福。</p>
   <div class="btns"><button class="gold" id="wishBtn">许个愿</button><button class="ghost" id="musicBtn">♪ 铃儿响叮当</button></div>
 </div>
 <div id="toast"></div>
 <div id="intro"><div class="card">
-  <div class="bell">🔔</div><h2>金色圣诞夜</h2>
+  <div class="bell">🔔</div><h2>金色平安夜</h2>
   <p>雪落无声，灯火可亲。<br>为你点亮一棵圣诞树，<br>愿今晚的好运都落在你身上。</p>
   <button class="gold" id="openBtn">点亮圣诞树</button>
 </div></div>
@@ -157,7 +157,7 @@ cv.addEventListener('pointerdown',e=>{
 document.getElementById('openBtn').onclick=()=>{
  document.getElementById('intro').classList.add('hide');
  setTimeout(()=>firework(cx,H*0.3),350);setTimeout(()=>firework(cx-W*0.24,H*0.4),650);
- setTimeout(()=>firework(cx+W*0.24,H*0.4),950);pop('圣诞快乐 🎄')};
+ setTimeout(()=>firework(cx+W*0.24,H*0.4),950);pop('平安夜快乐 🎄')};
 const modal=document.getElementById('modal'),input=document.getElementById('wishInput');
 document.getElementById('wishBtn').onclick=()=>{modal.classList.add('show');setTimeout(()=>input.focus(),80)};
 document.getElementById('cancelBtn').onclick=()=>modal.classList.remove('show');
